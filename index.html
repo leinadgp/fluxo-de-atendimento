@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Atendimento — Suporte FTTH</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #0284c7;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --tab-accent: #0284c7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 24px 30px;
+            border-radius: 12px;
+            margin-bottom: 0;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        header h1 { font-size: 22px; margin-bottom: 4px; }
+        header p { color: #cbd5e1; font-size: 13px; }
+
+        /* ── TABS ── */
+        .tabs-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+            overflow-x: auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            min-width: max-content;
+        }
+
+        .tab-btn {
+            padding: 13px 20px;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-right: 1px solid var(--border);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            background: none;
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+        }
+
+        .tab-btn:last-child { border-right: none; }
+        .tab-btn:hover { background: var(--bg); color: var(--text); }
+
+        .tab-btn.active {
+            color: var(--tab-color, #0284c7);
+            border-bottom-color: var(--tab-color, #0284c7);
+            background: var(--bg);
+        }
+
+        /* ── SCENARIOS ── */
+        .scenario { display: none; }
+        .scenario.active { display: block; }
+
+        /* accent color applied per scenario via inline style on .scenario */
+        .scenario .step-number { background: var(--tab-accent); }
+        .scenario .tree-title { border-left-color: var(--tab-accent); }
+        .scenario .scenario-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border-left: 5px solid var(--tab-accent);
+        }
+        .scenario .scenario-header h2 { font-size: 18px; margin-bottom: 4px; }
+        .scenario .scenario-header p { color: #cbd5e1; font-size: 13px; }
+
+        /* ── FLOWCHART ── */
+        .tree-section {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+        }
+
+        .tree-title {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 18px;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .flow-node {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 240px;
+            font-size: 14px;
+        }
+
+        .flow-node small { font-weight: 400; font-size: 12px; display: block; margin-top: 2px; }
+        .flow-node.start { border-color: var(--accent); background: #f0f9ff; color: var(--accent); }
+        .flow-node.decision { border-color: var(--warning); background: #fff7ed; border-radius: 20px; }
+        .flow-node.action { border-color: var(--primary); }
+        .flow-node.end-success { border-color: var(--success); background: #f0fdf4; color: var(--success); }
+        .flow-node.end-danger { border-color: var(--danger); background: #fef2f2; color: var(--danger); }
+
+        .flow-arrow { font-size: 16px; color: var(--text-muted); user-select: none; }
+
+        .flow-branches {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            width: 100%;
+        }
+
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .branch::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            width: calc(100% + 36px);
+            height: 2px;
+            background: var(--border);
+        }
+        .branch:first-child::before { width: 50%; right: 0; }
+        .branch:last-child::before { width: 50%; left: 0; }
+
+        /* ── STEP CARDS ── */
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+        }
+
+        .step-card.danger-border { border-left: 4px solid var(--danger); }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 13px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .step-number.danger { background: var(--danger); }
+
+        .step-title { font-size: 17px; color: var(--primary); }
+
+        ul, ol { padding-left: 20px; margin-bottom: 12px; }
+        li { margin-bottom: 7px; }
+        p { margin-bottom: 10px; }
+
+        /* ── ALERT BOXES ── */
+        .box {
+            padding: 13px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .box-client { background: #f0f9ff; border-left: 4px solid var(--accent); color: #0369a1; }
+        .box-internal { background: #fff7ed; border-left: 4px solid var(--warning); color: #c2410c; font-weight: 500; }
+        .box-system { background: #f1f5f9; border-left: 4px solid var(--primary-light); color: var(--primary); }
+        .box-success { background: #f0fdf4; border-left: 4px solid var(--success); color: #15803d; }
+        .box-danger { background: #fef2f2; border-left: 4px solid var(--danger); color: #b91c1c; }
+
+        /* ── TABLES ── */
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+        th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+        th { background: var(--bg); color: var(--primary); font-weight: 600; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fca5a5; }
+        .badge-warning { background: #fff7ed; color: var(--warning); border: 1px solid #fed7aa; }
+        .badge-success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+        .badge-info { background: #f0f9ff; color: var(--accent); border: 1px solid #bae6fd; }
+
+        h3.sub { font-size: 14px; margin: 16px 0 8px; color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .flow-branches { flex-direction: column; gap: 16px; }
+            .branch::before { display: none; }
+            .flow-node { min-width: 100%; }
+            .tab-btn { padding: 10px 14px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>Manual de Atendimento — Suporte FTTH</h1>
+        <p>Guia operacional para técnicos de suporte em telecomunicações via fibra óptica.</p>
+    </header>
+
+    <div class="tabs-wrapper">
+        <div class="tabs">
+            <button class="tab-btn active" style="--tab-color:#0284c7" data-tab="desconectado" onclick="showTab('desconectado')">📡 Cliente Desconectado</button>
+            <button class="tab-btn" style="--tab-color:#d97706" data-tab="lentidao" onclick="showTab('lentidao')">🐢 Sinal Fraco / Lentidão</button>
+            <button class="tab-btn" style="--tab-color:#16a34a" data-tab="assistencia" onclick="showTab('assistencia')">🔧 Assistência Técnica</button>
+            <button class="tab-btn" style="--tab-color:#e11d48" data-tab="cancelamento" onclick="showTab('cancelamento')">❌ Cancelamento</button>
+            <button class="tab-btn" style="--tab-color:#7c3aed" data-tab="migracao" onclick="showTab('migracao')">⬆️ Migração de Plano</button>
+            <button class="tab-btn" style="--tab-color:#0891b2" data-tab="mudanca" onclick="showTab('mudanca')">🏠 Mudança de Endereço</button>
+            <button class="tab-btn" style="--tab-color:#4f46e5" data-tab="camera" onclick="showTab('camera')">📷 Instalação de Câmera</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 1 — CLIENTE DESCONECTADO
+    ══════════════════════════════════════════════════════ -->
+    <div id="desconectado" class="scenario active" style="--tab-accent:#0284c7">
+
+        <div class="scenario-header">
+            <h2>Cliente Desconectado (FTTH)</h2>
+            <p>Diagnóstico e resolução de falta total de conexão via fibra óptica.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Árvore de Diagnóstico Rápido</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Início do Atendimento</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node action">Triagem Inicial (Etapas 1 e 2)</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Há mais clientes offline na mesma CTO?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Sim</div>
+                        <div class="flow-node end-danger">Problema na Rede Externa<br><small>Encaminhar para Infra/Redes</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Não</div>
+                        <div class="flow-node action">Solicitar Foto dos Equipamentos</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node decision">Análise dos LEDs da ONU</div>
+                        <div class="flow-branches">
+                            <div class="branch">
+                                <div class="flow-node" style="border-color:var(--danger)">LOS Piscando / Power Apagado</div>
+                                <div class="flow-arrow">▼</div>
+                                <div class="flow-node end-danger">Abrir O.S. (Visita Técnica)</div>
+                            </div>
+                            <div class="branch">
+                                <div class="flow-node" style="border-color:var(--warning)">PON Piscando / Internet Apagada</div>
+                                <div class="flow-arrow">▼</div>
+                                <div class="flow-node action">Verificar Configurações / Reset</div>
+                                <div class="flow-arrow">▼</div>
+                                <div class="flow-node end-success">Ciclo de Energia / Resolvido</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Confirmar o Problema</h2>
+            </div>
+            <p>Faça as perguntas de alinhamento para entender o cenário real do cliente:</p>
+            <div class="box box-client">
+                <strong>Perguntas para fazer ao cliente:</strong>
+                <ul>
+                    <li>A internet não funciona em nenhum aparelho ou apenas em um?</li>
+                    <li>O problema ocorre no Wi-Fi ou no cabo também?</li>
+                    <li>Quando exatamente parou? Houve queda de energia, temporal ou técnicos mexendo no poste (RGE / outros provedores)?</li>
+                    <li>Alguém mexeu ou mudou os equipamentos de lugar?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Verificar Status no Sistema (MK / ERP)</h2>
+            </div>
+            <p>Antes de aplicar testes no cliente, certifique-se de que o problema não é massivo ou administrativo.</p>
+            <div class="box box-system">
+                <strong>Checklist do Sistema:</strong>
+                <ul>
+                    <li><strong>Conexão:</strong> Cliente consta sem IP no MK?</li>
+                    <li><strong>Financeiro:</strong> Existe bloqueio automático por inadimplência?</li>
+                    <li><strong>Massivo:</strong> Verifique outros clientes conectados na mesma CTO ou OLT.</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Regra de Ouro:</strong> Se houver múltiplos clientes offline na mesma caixa, o problema é na rede externa. Interrompa os testes e repasse imediatamente para o setor de Redes/Infraestrutura.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Solicitar Foto dos Equipamentos</h2>
+            </div>
+            <p>Peça ao cliente uma foto nítida e de frente da ONU e do Roteador onde apareçam as luzes (LEDs).</p>
+            <div class="box box-system">
+                <strong>O que você deve analisar na foto:</strong>
+                <ul>
+                    <li>Os equipamentos estão de fato ligados à energia?</li>
+                    <li>As fontes estão conectadas corretamente em réguas ou tomadas?</li>
+                    <li>Os cabos de rede (RJ45) e o cordão óptico estão plugados firmemente?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Análise dos LEDs da ONU</h2>
+            </div>
+            <p>Identifique o comportamento das luzes na ONU e siga o diagnóstico correspondente:</p>
+            <table>
+                <thead>
+                    <tr><th>Status do LED</th><th>Significado Técnico</th><th>Ação Operacional</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-danger">Power Apagado</span></td>
+                        <td>ONU sem alimentação elétrica.</td>
+                        <td>Orientar o cliente a checar a tomada, testar outro ponto de energia ou verificar o botão On/Off.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-danger">LOS Piscando (Vermelho)</span></td>
+                        <td>Ausência total de sinal óptico.</td>
+                        <td><em style="color:var(--warning)">INTERNO: Verificar na OLT se há sinal na porta PON. Não sugerir rompimento ao cliente. Agendar O.S.</em></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">PON Piscando</span></td>
+                        <td>ONU tentando sincronizar/registrar na OLT.</td>
+                        <td>Verificar no Datacon/OLT se a ONU está desconfigurada ou com Sinal Crítico (Luz Alta).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">PON Aceso + Internet Apagada</span></td>
+                        <td>Sinal óptico OK, mas sem autenticação de dados.</td>
+                        <td>Verificar credenciais PPPoE, integridade da VLAN e possibilidade de bloqueio financeiro.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 class="sub">Referência de Potência Óptica</h3>
+            <table>
+                <thead>
+                    <tr><th>Sinal (dBm)</th><th>Classificação</th><th>Ação</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-15 dBm a -24 dBm</td>
+                        <td><span class="badge badge-success">Excelente</span></td>
+                        <td>Sinal perfeito. Focar em problemas de autenticação ou roteador.</td>
+                    </tr>
+                    <tr>
+                        <td>-25 dBm a -27 dBm</td>
+                        <td><span class="badge badge-warning">Atenção</span></td>
+                        <td>Sinal no limite. Pode causar quedas intermitentes.</td>
+                    </tr>
+                    <tr>
+                        <td>Pior que -28 dBm</td>
+                        <td><span class="badge badge-danger">Crítico / Luz Alta</span></td>
+                        <td>Gera perda de pacotes. Requer O.S. de reparo.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Conferir o Roteador e Cabos</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Instruções de checagem física:</strong>
+                <ul>
+                    <li>O nome da sua rede Wi-Fi continua igual ou mudou para o padrão da marca (Ex: TP-Link_XXXX)? <em>(Se mudou, o roteador foi resetado)</em>.</li>
+                    <li>Desconecte e reconecte o cabo de rede que vai da ONU até a porta <strong>WAN (geralmente azul ou amarela)</strong> do roteador.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Investigação de Causa Raiz</h2>
+            </div>
+            <p>Perguntas naturais para coletar insumos para a Ordem de Serviço:</p>
+            <ul>
+                <li>Existem animais de estimação filhotes no local que possam ter roído o cordão de fibra?</li>
+                <li>Houve mudança recente de móveis que possa ter prensado a fiação?</li>
+                <li>Algum técnico (de outra operadora ou elétrica) esteve no local recentemente?</li>
+            </ul>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Procedimento de Reinicialização Correta</h2>
+            </div>
+            <p>Se as potências e configurações lógicas estiverem normais, aplique o reboot estruturado:</p>
+            <ol>
+                <li>Solicite que o cliente desligue a ONU e o Roteador da tomada.</li>
+                <li>Aguarde <strong>1 minuto</strong> (limpa o cache de sessão no concentrador).</li>
+                <li>Ligue <strong>somente a ONU</strong> primeiro e aguarde os LEDs estabilizarem (PON firme).</li>
+                <li>Por fim, ligue o Roteador e valide a navegação nos dispositivos.</li>
+            </ol>
+        </div>
+
+        <div class="step-card danger-border">
+            <div class="step-header">
+                <div class="step-number danger">8</div>
+                <h2 class="step-title">Critérios para Abertura de Ordem de Serviço (O.S.)</h2>
+            </div>
+            <p>Abra o chamado técnico sem hesitação quando:</p>
+            <ul>
+                <li>LED LOS piscando em vermelho mesmo com o cabo óptico firme.</li>
+                <li>Constatação visual de cordão de fibra rompido ou visivelmente dobrado/esmagado.</li>
+                <li>Sinal medido na porta PON da OLT pior que -27 dBm.</li>
+                <li>Equipamento com suspeita de queima após descargas elétricas e LEDs apagados.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 2 — SINAL FRACO / LENTIDÃO
+    ══════════════════════════════════════════════════════ -->
+    <div id="lentidao" class="scenario" style="--tab-accent:#d97706">
+
+        <div class="scenario-header">
+            <h2>Sinal Fraco / Lentidão de Internet</h2>
+            <p>Diagnóstico de reclamações de velocidade baixa, instabilidade ou má cobertura Wi-Fi.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Árvore de Diagnóstico Rápido</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Cliente reclama de lentidão ou queda</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node action">Verificar sistema (ONU, potência, reconexões)</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Outros clientes da mesma CTO com queixa?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Sim</div>
+                        <div class="flow-node end-danger">Problema massivo<br><small>Encaminhar para Redes/Infra</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Não</div>
+                        <div class="flow-node decision">Lentidão também no cabo?</div>
+                        <div class="flow-branches">
+                            <div class="branch">
+                                <div class="flow-arrow">▼ Sim</div>
+                                <div class="flow-node action">Problema de rede/ONU/fibra<br><small>Verificar potência óptica e OLT</small></div>
+                                <div class="flow-arrow">▼</div>
+                                <div class="flow-node end-danger">Abrir O.S. se necessário</div>
+                            </div>
+                            <div class="branch">
+                                <div class="flow-arrow">▼ Só no Wi-Fi</div>
+                                <div class="flow-node action">Cobertura / Interferência<br><small>Verificar posição, freq., dispositivos</small></div>
+                                <div class="flow-arrow">▼</div>
+                                <div class="flow-node end-success">Orientar reposicionamento / Mesh</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Entender a Reclamação</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Perguntas iniciais:</strong>
+                <ul>
+                    <li>A internet está lenta ou caindo? (São problemas diferentes)</li>
+                    <li>Acontece em todos os dispositivos ou somente em um?</li>
+                    <li>Acontece em todos os cômodos ou só em um lugar da casa?</li>
+                    <li>Está acontecendo agora ou é intermitente (horários específicos)?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Verificar no Sistema</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Checklist no sistema:</strong>
+                <ul>
+                    <li>ONU online? Há histórico de reconexões frequentes?</li>
+                    <li>Potência óptica está normal? (Ver tabela dBm)</li>
+                    <li>Há alarmes ativos na OLT para esse cliente ou porta PON?</li>
+                    <li>Consumo de banda anormalmente alto?</li>
+                    <li>Outros clientes da mesma CTO com reclamações similares?</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Alerta:</strong> Se múltiplos clientes da mesma CTO reclamam de lentidão, provável saturação de rede ou problema de infraestrutura. Repasse para Redes/Infra antes de prosseguir.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Isolar Wi-Fi vs. Internet</h2>
+            </div>
+            <p>Esta é a pergunta mais importante do diagnóstico:</p>
+            <div class="box box-client">
+                <strong>Perguntar ao cliente:</strong> "Se conectar um computador ou notebook diretamente na ONU ou roteador via cabo de rede, a velocidade também está baixa?"
+            </div>
+            <table>
+                <thead><tr><th>Resposta</th><th>Diagnóstico</th><th>Próximo Passo</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>Lento no cabo também</td>
+                        <td>Problema de rede, ONU ou fibra</td>
+                        <td>Verificar potência óptica e OLT (Etapa 7)</td>
+                    </tr>
+                    <tr>
+                        <td>Rápido no cabo, lento só no Wi-Fi</td>
+                        <td>Problema de cobertura ou interferência</td>
+                        <td>Etapas 4 e 5</td>
+                    </tr>
+                    <tr>
+                        <td>Apenas um aparelho lento</td>
+                        <td>Problema no dispositivo</td>
+                        <td>Orientar reinicialização do aparelho, verificar atualizações</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Diagnóstico de Wi-Fi</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Perguntas sobre o Wi-Fi:</strong>
+                <ul>
+                    <li>Onde o roteador está posicionado? (dentro de armário, atrás da TV, no chão?)</li>
+                    <li>Quantos cômodos ou andares tem a residência?</li>
+                    <li>Há objetos de metal, espelhos grandes, micro-ondas ou geladeira perto do roteador?</li>
+                    <li>O roteador é da operadora ou do próprio cliente?</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Orientação de posicionamento:</strong> O roteador deve ficar em local alto, centralizado na residência, longe de objetos metálicos e fora de armários fechados.
+            </div>
+            <h3 class="sub">Frequências Wi-Fi</h3>
+            <table>
+                <thead><tr><th>Frequência</th><th>Alcance</th><th>Velocidade</th><th>Ideal para</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>2,4 GHz</td>
+                        <td>Maior alcance</td>
+                        <td>Menor velocidade</td>
+                        <td>Dispositivos longe, com paredes</td>
+                    </tr>
+                    <tr>
+                        <td>5 GHz</td>
+                        <td>Menor alcance</td>
+                        <td>Maior velocidade</td>
+                        <td>Dispositivos perto do roteador</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Contar Dispositivos Conectados</h2>
+            </div>
+            <p>Muitos dispositivos simultâneos sobrecarregam roteadores de entrada:</p>
+            <div class="box box-client">
+                <strong>Perguntar ao cliente quantos dispositivos estão conectados:</strong>
+                <ul>
+                    <li>Celulares e tablets</li>
+                    <li>Smart TVs e streamings (Netflix, Globoplay)</li>
+                    <li>Câmeras, Alexa, Smart Home</li>
+                    <li>Computadores e notebooks</li>
+                    <li>Videogames / consoles</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Se o cliente tiver muitos dispositivos e o roteador for básico (fornecido pela operadora), pode ser limitação de hardware. Avaliar upgrade de plano com roteador superior ou sugerir acesso mesh.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Teste de Velocidade</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Antes de fazer o teste, peça ao cliente:</strong>
+                <ul>
+                    <li>Fechar todos os aplicativos e downloads em andamento</li>
+                    <li>Pausar qualquer streaming (Netflix, YouTube, IPTV)</li>
+                    <li>Preferir fazer o teste conectado via cabo</li>
+                    <li>Anotar os valores de Download, Upload e Ping</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Registre os valores do teste no sistema. Se a velocidade medida for inferior a 80% do plano contratado de forma consistente, é indicativo de problema técnico que pode gerar O.S.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Verificar Potência Óptica</h2>
+            </div>
+            <p>Se o problema persistir no cabo, verifique na OLT/sistema:</p>
+            <table>
+                <thead><tr><th>Sinal (dBm)</th><th>Classificação</th><th>Ação</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>-15 dBm a -24 dBm</td>
+                        <td><span class="badge badge-success">Excelente</span></td>
+                        <td>Sinal perfeito. Investigar roteador e configurações.</td>
+                    </tr>
+                    <tr>
+                        <td>-25 dBm a -27 dBm</td>
+                        <td><span class="badge badge-warning">Atenção</span></td>
+                        <td>Sinal no limite. Pode causar lentidão e quedas intermitentes.</td>
+                    </tr>
+                    <tr>
+                        <td>Pior que -28 dBm</td>
+                        <td><span class="badge badge-danger">Crítico</span></td>
+                        <td>Causa perda de pacotes e lentidão grave. Abrir O.S.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">8</div>
+                <h2 class="step-title">Reinicialização Estruturada</h2>
+            </div>
+            <ol>
+                <li>Desligue a ONU e o Roteador da tomada.</li>
+                <li>Aguarde <strong>1 minuto</strong>.</li>
+                <li>Ligue <strong>somente a ONU</strong> e aguarde o LED PON estabilizar.</li>
+                <li>Ligue o Roteador e refaça o teste de velocidade.</li>
+            </ol>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">9</div>
+                <h2 class="step-title">Tabela de Situações Comuns</h2>
+            </div>
+            <table>
+                <thead><tr><th>Sintoma Relatado</th><th>Provável Causa</th><th>Ação</th></tr></thead>
+                <tbody>
+                    <tr><td>Só um celular está lento</td><td>Problema no aparelho</td><td>Reiniciar aparelho, verificar atualizações</td></tr>
+                    <tr><td>Só a Smart TV está lenta</td><td>Distância do roteador / atualizações em segundo plano</td><td>Verificar distância, cache da TV</td></tr>
+                    <tr><td>Um cômodo tem sinal ruim</td><td>Limitação de cobertura Wi-Fi</td><td>Reposicionar roteador ou instalar repetidor/mesh</td></tr>
+                    <tr><td>Rápido no cabo, lento no Wi-Fi</td><td>Cobertura ou interferência</td><td>Diagnóstico de Wi-Fi (Etapa 4)</td></tr>
+                    <tr><td>Lento só à noite</td><td>Congestionamento ou alto consumo doméstico</td><td>Verificar dispositivos conectados</td></tr>
+                    <tr><td>Vídeo chamada trava / congela</td><td>Ping alto, perda de pacotes, oscilação Wi-Fi</td><td>Testar via cabo, verificar potência óptica</td></tr>
+                    <tr><td>Internet "cai" e volta sozinha</td><td>Reconexões, LOS intermitente, oscilação de energia</td><td>Checar histórico de quedas na OLT, potência óptica</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card danger-border">
+            <div class="step-header">
+                <div class="step-number danger">10</div>
+                <h2 class="step-title">Quando Abrir Ordem de Serviço</h2>
+            </div>
+            <ul>
+                <li>Potência óptica fora do padrão (pior que -27 dBm).</li>
+                <li>Oscilações frequentes registradas na OLT.</li>
+                <li>Velocidade medida muito abaixo do contratado mesmo via cabo.</li>
+                <li>Roteador com suspeita de defeito (superaquecimento, LEDs erráticos).</li>
+                <li>Problema confirmado também no cabo após todas as etapas.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 3 — ASSISTÊNCIA TÉCNICA / O.S.
+    ══════════════════════════════════════════════════════ -->
+    <div id="assistencia" class="scenario" style="--tab-accent:#16a34a">
+
+        <div class="scenario-header">
+            <h2>Assistência Técnica / Visita Técnica (O.S.)</h2>
+            <p>Fluxo para agendamento, registro e orientação de Ordens de Serviço presenciais.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Árvore de Prioridade da O.S.</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Necessidade de Visita Técnica Identificada</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Qual o motivo da O.S.?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ LOS / Sem Sinal</div>
+                        <div class="flow-node end-danger">Prioridade URGENTE<br><small>Sinalizar para fila de emergência</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Lentidão / Instab.</div>
+                        <div class="flow-node" style="border-color:var(--warning);background:#fff7ed">Prioridade NORMAL<br><small>Próxima janela disponível</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Instalação</div>
+                        <div class="flow-node end-success">Agendamento Programado<br><small>Data confirmada com cliente</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Confirmar o Motivo da Visita</h2>
+            </div>
+            <p>Antes de abrir a O.S., certifique-se de que o suporte remoto foi esgotado:</p>
+            <div class="box box-system">
+                <strong>Situações que justificam visita técnica:</strong>
+                <ul>
+                    <li>LOS piscando após todas as verificações remotas</li>
+                    <li>Sinal óptico crítico (pior que -27 dBm)</li>
+                    <li>Equipamento com suspeita de queima ou defeito físico</li>
+                    <li>Fibra rompida ou visivelmente danificada</li>
+                    <li>Nova instalação ou mudança de endereço</li>
+                    <li>Problema não resolvido após reboot e testes remotos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Validar Dados Cadastrais</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Confirmar com o cliente:</strong>
+                <ul>
+                    <li>Endereço completo (rua, número, complemento, bairro)</li>
+                    <li>Ponto de referência para localização</li>
+                    <li>Telefone de contato principal (para o técnico ligar no dia)</li>
+                    <li>Nome completo do titular que estará presente</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Sempre validar o endereço no sistema antes de registrar. Endereço errado gera O.S. sem conclusão e custo desnecessário de deslocamento.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Verificar Janela de Horário</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Informar ao cliente as janelas disponíveis:</strong>
+                <ul>
+                    <li>Manhã: 08h às 12h</li>
+                    <li>Tarde: 13h às 18h</li>
+                    <li>Confirmar qual período é mais conveniente</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Registrar a preferência do cliente no campo de observações da O.S. O técnico tentará respeitar a janela, mas pode haver variação por rota.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Orientações ao Cliente para Receber a Visita</h2>
+            </div>
+            <div class="box box-client">
+                <strong>O que o cliente precisa providenciar:</strong>
+                <ul>
+                    <li>O <strong>titular do contrato</strong> ou responsável maior de 18 anos deve estar presente.</li>
+                    <li>Garantir acesso ao local onde está a ONU e o roteador.</li>
+                    <li>Se houver caixa de passagem interna ou DIO, deixar acessível.</li>
+                    <li>Ter os documentos do titular em mãos se for instalação nova.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Registrar a O.S. no Sistema</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Campos obrigatórios ao abrir a O.S.:</strong>
+                <ul>
+                    <li>Tipo de serviço (reparo, instalação, substituição de equipamento)</li>
+                    <li>Descrição detalhada do problema identificado (LED, potência, sintoma)</li>
+                    <li>Dados do cliente e endereço confirmados</li>
+                    <li>Janela de horário preferida</li>
+                    <li>Prioridade (urgente / normal / agendado)</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Quanto mais completa a descrição técnica, mais ágil será o atendimento do técnico de campo. Inclua valores de potência óptica, status dos LEDs e o que já foi tentado remotamente.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Prioridade da Ordem de Serviço</h2>
+            </div>
+            <table>
+                <thead><tr><th>Situação</th><th>Prioridade</th><th>Prazo Alvo</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>LOS piscando / Sem conexão total</td>
+                        <td><span class="badge badge-danger">Urgente</span></td>
+                        <td>Mesmo dia ou próximo dia útil</td>
+                    </tr>
+                    <tr>
+                        <td>Sinal óptico crítico / Lentidão grave</td>
+                        <td><span class="badge badge-warning">Alta</span></td>
+                        <td>Até 2 dias úteis</td>
+                    </tr>
+                    <tr>
+                        <td>Lentidão intermitente / Wi-Fi ruim</td>
+                        <td><span class="badge badge-info">Normal</span></td>
+                        <td>Até 5 dias úteis</td>
+                    </tr>
+                    <tr>
+                        <td>Nova instalação / Mudança</td>
+                        <td><span class="badge badge-success">Agendada</span></td>
+                        <td>Data combinada com cliente</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Comunicar o Cliente</h2>
+            </div>
+            <div class="box box-client">
+                <strong>O que informar ao encerrar o atendimento:</strong>
+                <ul>
+                    <li>O número do protocolo / chamado aberto.</li>
+                    <li>A janela de horário prevista para a visita.</li>
+                    <li>Que o técnico entrará em contato pelo telefone informado antes de chegar.</li>
+                    <li>Em caso de ausência no momento da visita, a O.S. pode ser reagendada.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 4 — CANCELAMENTO / RETENÇÃO
+    ══════════════════════════════════════════════════════ -->
+    <div id="cancelamento" class="scenario" style="--tab-accent:#e11d48">
+
+        <div class="scenario-header">
+            <h2>Cliente Querendo Cancelar — Retenção</h2>
+            <p>Fluxo para entender o motivo, tentar reter o cliente e, se necessário, registrar o cancelamento.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Árvore de Retenção por Motivo</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Cliente solicita cancelamento</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node action">Ouvir e identificar o motivo</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Qual é o motivo principal?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Técnico</div>
+                        <div class="flow-node action">Oferecer visita prioritária</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node end-success">Retido com O.S.</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Financeiro</div>
+                        <div class="flow-node action">Verificar plano mais acessível</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node end-success">Retido com migração</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Insatisfação</div>
+                        <div class="flow-node action">Verificar histórico e propor solução</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Insiste</div>
+                        <div class="flow-node end-danger">Registrar cancelamento formal</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Ouvir Sem Interromper</h2>
+            </div>
+            <p>Esta é a etapa mais importante. Nunca interrompa o cliente enquanto ele explica o motivo.</p>
+            <div class="box box-client">
+                <strong>Após ouvir, confirme:</strong><br>
+                "Entendo sua situação, [nome do cliente]. Você poderia me contar um pouco mais sobre o que aconteceu para chegar a essa decisão?"
+            </div>
+            <div class="box box-internal">
+                <strong>Nunca diga:</strong> "Mas o senhor tem contrato!" — isso gera atrito. Demonstre empatia antes de qualquer argumento.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Verificar Histórico no Sistema</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Consultar antes de responder:</strong>
+                <ul>
+                    <li>Há chamados de suporte recorrentes? Qual frequência?</li>
+                    <li>Há quedas ou oscilações registradas na OLT?</li>
+                    <li>O cliente tem inadimplência atual?</li>
+                    <li>Qual o plano atual e há quanto tempo é cliente?</li>
+                    <li>Há contrato de fidelidade vigente? Qual o período?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Identificar o Motivo Real</h2>
+            </div>
+            <table>
+                <thead><tr><th>Motivo</th><th>Sinal de Identificação</th><th>Abordagem</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>Problema técnico</td>
+                        <td>Reclama de quedas, lentidão, instabilidade</td>
+                        <td>Oferecer O.S. prioritária, mostrar que o problema tem solução</td>
+                    </tr>
+                    <tr>
+                        <td>Preço / Financeiro</td>
+                        <td>Diz que está caro, perdeu renda, vai cortar gastos</td>
+                        <td>Verificar plano mais econômico disponível na área</td>
+                    </tr>
+                    <tr>
+                        <td>Concorrência</td>
+                        <td>Diz que outro provedor ofereceu preço menor</td>
+                        <td>Destacar qualidade, suporte e diferenciais do serviço</td>
+                    </tr>
+                    <tr>
+                        <td>Mudança de endereço</td>
+                        <td>Vai morar em outro lugar</td>
+                        <td>Verificar cobertura no novo endereço e oferecer migração</td>
+                    </tr>
+                    <tr>
+                        <td>Insatisfação geral</td>
+                        <td>Histórico de muitas reclamações não resolvidas</td>
+                        <td>Reconhecer falhas, oferecer solução concreta com prazo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Apresentar a Solução de Retenção</h2>
+            </div>
+            <div class="box box-internal">
+                <strong>Regras de retenção:</strong><br>
+                Nunca ofereça descontos ou benefícios sem autorização do seu supervisor. Ofereça apenas o que está dentro das suas permissões. Promessas não cumpridas agravam a situação.
+            </div>
+            <div class="box box-client">
+                <strong>Exemplos de oferta conforme motivo:</strong>
+                <ul>
+                    <li><strong>Técnico:</strong> "Posso abrir uma visita técnica prioritária para amanhã e garantir que o problema seja resolvido antes de qualquer decisão."</li>
+                    <li><strong>Financeiro:</strong> "Temos um plano de [velocidade] por [valor] que pode ser uma boa alternativa sem perder o serviço."</li>
+                    <li><strong>Mudança:</strong> "Podemos verificar se temos cobertura no seu novo endereço e levar o serviço com você."</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card danger-border">
+            <div class="step-header">
+                <div class="step-number danger">5</div>
+                <h2 class="step-title">Registro Formal de Cancelamento (Se Insistir)</h2>
+            </div>
+            <p>Se após todas as tentativas o cliente insistir no cancelamento:</p>
+            <div class="box box-system">
+                <strong>Informar ao cliente:</strong>
+                <ul>
+                    <li>Prazo de processamento do cancelamento (verifique a política interna).</li>
+                    <li>Se há contrato de fidelidade vigente, informar sobre multa rescisória.</li>
+                    <li>Procedimento de devolução dos equipamentos em comodato.</li>
+                    <li>Que o serviço continuará ativo até a data de cancelamento efetivo.</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Registre o motivo do cancelamento no sistema com o máximo de detalhes. Esses dados são usados pelo setor comercial para análise de churn.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 5 — MIGRAÇÃO DE PLANO
+    ══════════════════════════════════════════════════════ -->
+    <div id="migracao" class="scenario" style="--tab-accent:#7c3aed">
+
+        <div class="scenario-header">
+            <h2>Migração de Plano</h2>
+            <p>Fluxo para upgrade ou downgrade de plano de internet do cliente.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Fluxo de Migração</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Cliente solicita mudança de plano</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node action">Identificar plano atual e necessidade</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Há fidelidade vigente?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Sim (downgrade)</div>
+                        <div class="flow-node" style="border-color:var(--warning);background:#fff7ed">Informar sobre multa e condições</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node action">Registrar migração com ciência do cliente</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Não / Upgrade</div>
+                        <div class="flow-node action">Apresentar planos disponíveis</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node end-success">Confirmar e registrar migração</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Identificar Plano Atual</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Verificar no sistema:</strong>
+                <ul>
+                    <li>Plano contratado atualmente (velocidade e valor)</li>
+                    <li>Data de início do contrato</li>
+                    <li>Há fidelidade vigente? Quando vence?</li>
+                    <li>Há câmeras, TV ou outros serviços vinculados ao plano?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Entender a Necessidade do Cliente</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Perguntas para direcionar a oferta:</strong>
+                <ul>
+                    <li>Por que deseja mudar de plano? (Velocidade insuficiente? Preço? Mais dispositivos?)</li>
+                    <li>Quantas pessoas usam a internet simultaneamente?</li>
+                    <li>Usa streaming, jogos online, home office?</li>
+                    <li>Pretende adicionar câmeras ou outros serviços?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Apresentar Planos Disponíveis</h2>
+            </div>
+            <div class="box box-internal">
+                Apresente no máximo 2 ou 3 opções. Muitas opções geram indecisão. Recomende a que melhor atende o perfil do cliente.
+            </div>
+            <div class="box box-system">
+                Verifique no sistema quais planos estão disponíveis para a área do cliente antes de oferecer.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Verificar Contrato de Fidelidade</h2>
+            </div>
+            <table>
+                <thead><tr><th>Situação</th><th>Condição</th><th>Ação</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>Upgrade (plano mais caro)</td>
+                        <td>Geralmente sem restrições</td>
+                        <td>Registrar diretamente</td>
+                    </tr>
+                    <tr>
+                        <td>Downgrade (plano mais barato)</td>
+                        <td>Pode haver multa se em fidelidade</td>
+                        <td>Informar o cliente sobre as condições antes de prosseguir</td>
+                    </tr>
+                    <tr>
+                        <td>Sem fidelidade</td>
+                        <td>Livre para migrar</td>
+                        <td>Registrar normalmente</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Registrar a Migração no Sistema</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Dados para registrar:</strong>
+                <ul>
+                    <li>Plano atual → Plano novo</li>
+                    <li>Data de solicitação</li>
+                    <li>Ciência do cliente sobre as condições (fidelidade, valor novo)</li>
+                    <li>Se haverá visita técnica para adequação de equipamento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Informar Prazo e Próximos Passos</h2>
+            </div>
+            <div class="box box-client">
+                <strong>O que comunicar ao cliente:</strong>
+                <ul>
+                    <li>Prazo para ativação do novo plano (geralmente automático em até 24h para upgrades).</li>
+                    <li>Se precisar de visita técnica, informar que será agendada separadamente.</li>
+                    <li>O número de protocolo da solicitação.</li>
+                </ul>
+            </div>
+            <div class="box box-success">
+                <strong>Boa prática:</strong> A velocidade será ajustada automaticamente após a migração, sem necessidade de reconfigurar os equipamentos do cliente.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 6 — MUDANÇA DE ENDEREÇO
+    ══════════════════════════════════════════════════════ -->
+    <div id="mudanca" class="scenario" style="--tab-accent:#0891b2">
+
+        <div class="scenario-header">
+            <h2>Mudança de Endereço</h2>
+            <p>Fluxo para transferência de serviço para um novo endereço do cliente.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Fluxo de Mudança de Endereço</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Cliente solicita mudança de endereço</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Novo endereço tem cobertura?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Não</div>
+                        <div class="flow-node end-danger">Informar indisponibilidade<br><small>Orientar sobre possibilidade de cancelamento sem multa</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Sim</div>
+                        <div class="flow-node action">Agendar instalação no novo endereço</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node action">Agendar retirada no endereço antigo</div>
+                        <div class="flow-arrow">▼</div>
+                        <div class="flow-node end-success">Registrar mudança e confirmar datas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Verificar Cobertura no Novo Endereço</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Consultar no sistema:</strong>
+                <ul>
+                    <li>O novo endereço está na área de atendimento?</li>
+                    <li>Há CTO disponível com portas livres nas proximidades?</li>
+                    <li>Qual o prazo estimado para instalação nessa região?</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Se o endereço não tiver cobertura, o cliente tem direito de cancelar o contrato sem multa por rescisão motivada. Verificar política interna antes de informar.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Verificar Contrato de Fidelidade</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Verificar no sistema:</strong>
+                <ul>
+                    <li>Há fidelidade vigente? Quando vence?</li>
+                    <li>O cliente tem câmeras em comodato?</li>
+                    <li>A mudança de endereço renova o contrato de fidelidade?</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Em geral, mudança de endereço com nova instalação implica renovação de contrato de fidelidade. Verifique a política da empresa e informe o cliente com clareza.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Coletar Dados do Novo Endereço</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Coletar do cliente:</strong>
+                <ul>
+                    <li>Endereço completo (rua, número, complemento, bairro, CEP)</li>
+                    <li>Ponto de referência</li>
+                    <li>Data prevista para mudança</li>
+                    <li>Telefone de contato para o dia da instalação</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Agendar Visitas Técnicas</h2>
+            </div>
+            <p>Geralmente são necessárias duas visitas técnicas:</p>
+            <table>
+                <thead><tr><th>Visita</th><th>Local</th><th>Objetivo</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-danger">O.S. 1</span></td>
+                        <td>Endereço antigo</td>
+                        <td>Retirada dos equipamentos em comodato (ONU, roteador)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">O.S. 2</span></td>
+                        <td>Endereço novo</td>
+                        <td>Instalação da fibra e configuração dos equipamentos</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="box box-internal">
+                Se o cliente já tem os equipamentos e leva consigo, verificar se é necessária apenas a visita de instalação da fibra no novo endereço.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Registrar no Sistema</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Atualizar no cadastro do cliente:</strong>
+                <ul>
+                    <li>Novo endereço cadastrado</li>
+                    <li>Data prevista da mudança</li>
+                    <li>O.S. de retirada e instalação abertas e vinculadas</li>
+                    <li>Observação sobre câmeras em comodato (se houver)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Orientações Finais ao Cliente</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Informar ao cliente:</strong>
+                <ul>
+                    <li>Datas e janelas de horário das visitas agendadas.</li>
+                    <li>Que o serviço no endereço antigo será mantido até a data da retirada.</li>
+                    <li>Não retirar ou danificar os equipamentos em comodato — eles são da operadora.</li>
+                    <li>O técnico entrará em contato antes de chegar em cada visita.</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Confirmar se o endereço antigo será completamente desativado ou se há outro titular que continuará usando o serviço no local.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 7 — INSTALAÇÃO DE CÂMERA
+    ══════════════════════════════════════════════════════ -->
+    <div id="camera" class="scenario" style="--tab-accent:#4f46e5">
+
+        <div class="scenario-header">
+            <h2>Instalação de Câmera de Segurança</h2>
+            <p>Fluxo para contratação, orientação e agendamento de instalação de câmeras IP via Wi-Fi.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Fluxo de Instalação</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Cliente solicita instalação de câmera</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node action">Confirmar local e tomada disponível</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node action">Informar comodato e fidelidade</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node decision">Cliente quer gravação (micro SD)?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Sim</div>
+                        <div class="flow-node action">Orientar Sandisk Extreme<br><small>Cliente deve providenciar antes da visita</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Não</div>
+                        <div class="flow-node action">Apenas monitoramento ao vivo</div>
+                    </div>
+                </div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-node end-success">Agendar visita técnica com titular presente</div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Confirmar Local e Tomada</h2>
+            </div>
+            <p>O primeiro passo é garantir a viabilidade da instalação no local desejado:</p>
+            <div class="box box-client">
+                <strong>Perguntar ao cliente:</strong>
+                <ul>
+                    <li>Em qual local deseja instalar a câmera? (entrada, quintal, garagem?)</li>
+                    <li>Há uma tomada elétrica disponível <strong>próxima ao local de instalação</strong>?</li>
+                    <li>O Wi-Fi chega com boa intensidade nesse local?</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                A câmera precisa de tomada no local. Sem tomada próxima, a instalação pode não ser viável ou exigir extensão elétrica por conta do cliente.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Informar Sobre Comodato e Fidelidade</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Explicar claramente ao cliente:</strong>
+                <ul>
+                    <li>As câmeras são fornecidas em <strong>regime de comodato</strong> — ficam na residência do cliente, mas pertencem à operadora.</li>
+                    <li>A instalação de câmeras implica em <strong>renovação do contrato de fidelidade</strong>.</li>
+                    <li>Em caso de cancelamento, os equipamentos devem ser devolvidos.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Exigir Presença do Titular</h2>
+            </div>
+            <div class="box box-danger">
+                <strong>Obrigatório:</strong> O <strong>titular do contrato</strong> deve estar presente no momento da instalação para assinar os termos do comodato das câmeras. Sem a presença do titular, o técnico não poderá realizar a instalação.
+            </div>
+            <div class="box box-client">
+                <strong>Informar ao cliente:</strong><br>
+                "É fundamental que o titular do contrato esteja presente no momento da instalação das câmeras para que possamos realizar o atendimento e formalizar os termos do contrato."
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Orientar Sobre Micro SD (Gravação)</h2>
+            </div>
+            <div class="box box-internal">
+                <strong>Alerta interno:</strong> Não fornecemos micro SD. A câmera funciona para monitoramento ao vivo sem o cartão, mas não grava sem ele.
+            </div>
+            <div class="box box-client">
+                <strong>O que informar ao cliente:</strong>
+                <ul>
+                    <li>Não fornecemos cartão micro SD para gravação de imagens.</li>
+                    <li>Caso deseje manter a gravação da câmera, será necessário adquirir o micro SD <strong>antes</strong> da instalação e configuração.</li>
+                    <li>O modelo correto é o <strong>Sandisk Extreme</strong>. Outros modelos podem apresentar falhas nas gravações — não conseguiremos garantir suporte para cartões de outra marca.</li>
+                    <li>Podemos enviar fotos do cartão correto para o cliente ter uma referência na hora da compra.</li>
+                </ul>
+            </div>
+            <div class="box box-system">
+                <strong>Referência do produto:</strong> Sandisk Extreme — disponível em lojas de eletrônicos e marketplaces. Verifique a capacidade conforme a quantidade de câmeras.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Definir Configuração do Micro SD</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Perguntar ao cliente:</strong><br>
+                "Você prefere que a configuração do micro SD seja realizada durante a instalação, ficando sob responsabilidade de vocês? Lembre-se de que, se precisarmos retornar em outro horário para configurar o micro SD, <strong>será cobrada uma taxa de visita técnica</strong>."
+            </div>
+            <div class="box box-internal">
+                Se o cliente não tiver o micro SD no dia da instalação ou tiver um modelo diferente do Sandisk Extreme, registrar no sistema que a configuração de gravação ficará pendente, de responsabilidade do cliente.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Agendar a Visita de Instalação</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Coletar para o agendamento:</strong>
+                <ul>
+                    <li>Data preferida para a instalação</li>
+                    <li>Período (manhã: 08h–12h / tarde: 13h–18h)</li>
+                    <li>Confirmar que o titular estará presente</li>
+                    <li>Confirmar que haverá tomada disponível e Wi-Fi no local</li>
+                </ul>
+            </div>
+            <div class="box box-system">
+                <strong>Dados para a O.S. de instalação de câmera:</strong>
+                <ul>
+                    <li>Quantidade de câmeras a instalar</li>
+                    <li>Locais de instalação</li>
+                    <li>Cliente tem micro SD? Qual modelo?</li>
+                    <li>Titular confirmado para presença</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Informações Técnicas da Câmera</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Modelo padrão:</strong> Intelbras IM7 Full Color — Câmera Externa Inteligente Wi-Fi Full Color 360°
+                <ul style="margin-top:8px">
+                    <li>Instalação externa (área coberta, garagem, entrada)</li>
+                    <li>Conectividade Wi-Fi (necessário boa cobertura no local)</li>
+                    <li>Visão 360° com rotação motorizada</li>
+                    <li>Full Color — imagem colorida mesmo à noite</li>
+                    <li>Link com mais informações disponível para enviar ao cliente</li>
+                </ul>
+            </div>
+            <div class="box box-client">
+                <strong>Enviar ao cliente se solicitado:</strong><br>
+                Link da câmera para verificar mais informações: <em>Intelbras IM7 Full Color — disponível no site oficial da Intelbras.</em>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function showTab(id) {
+        document.querySelectorAll('.scenario').forEach(function(s) {
+            s.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(function(b) {
+            b.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+        document.querySelector('[data-tab="' + id + '"]').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
