@@ -277,6 +277,8 @@
             <button class="tab-btn" style="--tab-color:#7c3aed" data-tab="migracao" onclick="showTab('migracao')">⬆️ Migração de Plano</button>
             <button class="tab-btn" style="--tab-color:#0891b2" data-tab="mudanca" onclick="showTab('mudanca')">🏠 Mudança de Endereço</button>
             <button class="tab-btn" style="--tab-color:#4f46e5" data-tab="camera" onclick="showTab('camera')">📷 Instalação de Câmera</button>
+            <button class="tab-btn" style="--tab-color:#ca8a04" data-tab="custos" onclick="showTab('custos')">💰 Custos e Taxas</button>
+            <button class="tab-btn" style="--tab-color:#0d9488" data-tab="sistema" onclick="showTab('sistema')">🖥️ Procedimentos de Sistema</button>
         </div>
     </div>
 
@@ -846,6 +848,9 @@
             <div class="box box-internal">
                 Registrar a preferência do cliente no campo de observações da O.S. O técnico tentará respeitar a janela, mas pode haver variação por rota.
             </div>
+            <div class="box box-internal">
+                <strong>Regra geral para qualquer O.S. agendada:</strong> ligar para o cliente <strong>1 dia antes</strong> da data marcada para confirmar se está tudo certo para o atendimento.
+            </div>
         </div>
 
         <div class="step-card">
@@ -1228,6 +1233,28 @@
             </div>
         </div>
 
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Passo a Passo no Sistema (MK)</h2>
+            </div>
+            <p>Antes de alterar, sempre pergunte o motivo da troca de plano (ex.: internet ruim) — isso ajuda a decidir se o problema é técnico e não apenas de velocidade.</p>
+            <div class="box box-system">
+                <strong>Caminho no sistema:</strong>
+                <ol>
+                    <li>Acessar o <strong>técnico MK</strong>.</li>
+                    <li>Ir em <strong>Financeiro</strong>.</li>
+                    <li>Abrir o <strong>painel do cliente</strong>.</li>
+                    <li>Clicar 2x no nome do cliente.</li>
+                    <li>Clicar no plano atual.</li>
+                    <li>Selecionar <strong>"Troca de plano de acesso"</strong> (ícone de sinal aleatório).</li>
+                    <li>Escolher o novo plano de acesso — <strong>precisa ter o mesmo nome de MB ou APP</strong> do plano atual.</li>
+                    <li>Clicar em Avançar, Avançar.</li>
+                    <li>Confirmar a mensagem: <em>"Tem certeza que deseja aplicar a alteração de vencimento nas contas selecionadas agora?"</em></li>
+                </ol>
+            </div>
+        </div>
+
     </div>
 
     <!-- ══════════════════════════════════════════════════════
@@ -1373,6 +1400,24 @@
             </div>
             <div class="box box-internal">
                 Confirmar se o endereço antigo será completamente desativado ou se há outro titular que continuará usando o serviço no local.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Templates e Confirmação Final</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Enviar ao cliente:</strong>
+                <ul>
+                    <li>Template com o resumo do endereço antigo + endereço novo.</li>
+                    <li>Template com o preço/condições da troca de endereço (ver aba <strong>Custos e Taxas</strong>).</li>
+                    <li>Frisar para o cliente <strong>levar sempre os aparelhos</strong> (ONU e roteador) no dia da mudança.</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Obrigatório:</strong> ligar para o cliente <strong>1 dia antes</strong> da data marcada para confirmar se está tudo certo para a visita.
             </div>
         </div>
 
@@ -1540,6 +1585,212 @@
             <div class="box box-client">
                 <strong>Enviar ao cliente se solicitado:</strong><br>
                 Link da câmera para verificar mais informações: <em>Intelbras IM7 Full Color — disponível no site oficial da Intelbras.</em>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 8 — CUSTOS E TAXAS
+    ══════════════════════════════════════════════════════ -->
+    <div id="custos" class="scenario" style="--tab-accent:#ca8a04">
+
+        <div class="scenario-header">
+            <h2>Custos e Taxas Cobradas em Chamado</h2>
+            <p>Referência rápida de valores para informar ao cliente durante o atendimento. Cobrar com cuidado e apenas nas condições descritas.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Tabela de Custos</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Serviço</th><th>Valor</th><th>Condição</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Troca de endereço</td>
+                        <td>4x de R$ 25,00</td>
+                        <td>Se precisar passar fibra nova</td>
+                    </tr>
+                    <tr>
+                        <td>Troca de endereço</td>
+                        <td>2x de R$ 25,00</td>
+                        <td>Se conseguirmos reaproveitar a fibra existente</td>
+                    </tr>
+                    <tr>
+                        <td>Cabos/conectores danificados pelo cliente</td>
+                        <td>R$ 50,00 à vista ou 2x de R$ 25,00</td>
+                        <td>Quando o dano foi ocasionado pelo cliente e gerou chamado para resolver a conexão</td>
+                    </tr>
+                    <tr>
+                        <td>Instalação de roteador secundário</td>
+                        <td>2x de R$ 25,00 + R$ 3,00 (cabo)</td>
+                        <td>Roteador fornecido em comodato, igual ao roteador principal</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="box box-danger">
+                <strong>Atenção:</strong> a cobrança por dano em cabos/conectores só se aplica quando o problema foi <strong>causado pelo cliente</strong>. Não cobrar em casos de desgaste natural, falha do equipamento ou problema de rede.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         CENÁRIO 9 — PROCEDIMENTOS DE SISTEMA
+    ══════════════════════════════════════════════════════ -->
+    <div id="sistema" class="scenario" style="--tab-accent:#0d9488">
+
+        <div class="scenario-header">
+            <h2>Procedimentos Internos de Sistema</h2>
+            <p>Passo a passo técnico para operações no sistema (MK, Datacom, roteadores). Uso interno — atenção redobrada, pois erros aqui afetam a conexão do cliente.</p>
+        </div>
+
+        <section class="tree-section">
+            <h2 class="tree-title">Qual procedimento executar?</h2>
+            <div class="flowchart">
+                <div class="flow-node start">Necessidade identificada</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Encerrar chamado</div>
+                        <div class="flow-node action">Workspace → O.S. → Cadeado vermelho</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Trocar roteador</div>
+                        <div class="flow-node action">Copiar dados → Zerar MAC → Reconfigurar</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Subir nova ONU</div>
+                        <div class="flow-node action">Datacom → Descoberta → Line Profile</div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Roteador secundário</div>
+                        <div class="flow-node action">Config. segurança → NAT → Nova porta</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Cancelar / Encerrar um Chamado</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Caminho no sistema:</strong>
+                <ol>
+                    <li>Abrir o <strong>Workspace</strong>.</li>
+                    <li>Ir no painel de <strong>O.S.</strong></li>
+                    <li>Digitar o nome do cliente.</li>
+                    <li>Clicar no <strong>cadeado vermelho</strong> (encerra a O.S.).</li>
+                    <li>Explicar o motivo do cancelamento.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Copiar Dados na Troca de Roteador</h2>
+            </div>
+            <p>Antes de substituir o roteador do cliente, copie todos os dados de configuração:</p>
+            <div class="box box-system">
+                <strong>Dados a copiar do roteador antigo:</strong>
+                <ul>
+                    <li>Nome da rede (normal e 5G)</li>
+                    <li>Senha (normal e 5G)</li>
+                    <li>IP</li>
+                    <li>PPPoE</li>
+                    <li>MAC</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Depois de copiar:</strong>
+                <ol>
+                    <li>Zerar o MAC do roteador do cliente no sistema do provedor.</li>
+                    <li>Acessar o novo roteador.</li>
+                    <li>Mudar tudo e colocar as informações copiadas (nome de rede, senha, etc.), mantendo os mesmos dados para o cliente não perceber diferença.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Subir ONU no Datacom</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Caminho no sistema:</strong>
+                <ol>
+                    <li>Acessar o <strong>Datacom</strong>.</li>
+                    <li>Ir em <strong>Equipamentos</strong>.</li>
+                    <li>Digitar <strong>"descoberta"</strong>.</li>
+                    <li>Copiar o número do serial da ONU e colar.</li>
+                    <li>Apagar "descoberta".</li>
+                    <li>Deletar o crítico.</li>
+                    <li>Ativar descoberta.</li>
+                </ol>
+            </div>
+            <div class="box box-internal">
+                <strong>Ao ativar a ONU:</strong>
+                <ul>
+                    <li><strong>Nome da ONU:</strong> usar a PPPoE do cliente.</li>
+                    <li><strong>ONU ID:</strong> selecionar um dos números disponíveis mais abaixo na lista.</li>
+                    <li><strong>Line Profile:</strong> conforme a tabela abaixo.</li>
+                    <li>Clicar em <strong>Aplicar</strong>.</li>
+                </ul>
+            </div>
+            <h3 class="sub">Referência de Line Profile por IP</h3>
+            <table>
+                <thead><tr><th>IP</th><th>Line Profile</th></tr></thead>
+                <tbody>
+                    <tr><td>10.250.1.250</td><td>11</td></tr>
+                    <tr><td>10.250.1.254</td><td>11</td></tr>
+                    <tr><td>10.250.11.250</td><td>111</td></tr>
+                    <tr><td>10.250.2.250</td><td>21</td></tr>
+                    <tr><td>10.250.3.106</td><td>31</td></tr>
+                    <tr><td>10.250.3.110</td><td>31</td></tr>
+                    <tr><td>10.250.4.250</td><td>41</td></tr>
+                    <tr><td>10.250.8.250</td><td>811</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Cliente Solicita Segundo Roteador</h2>
+            </div>
+            <div class="box box-client">
+                <strong>Perguntar ao cliente:</strong>
+                <ul>
+                    <li>Onde o roteador secundário será colocado? (fundos da casa, mesma casa, outro cômodo?)</li>
+                    <li>Qual o melhor dia na semana para o agendamento?</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Ver valores na aba <strong>Custos e Taxas</strong>. Roteador secundário também é fornecido em comodato, igual ao roteador principal.
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Configurar Roteador Auxiliar (NAT)</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Caminho de configuração:</strong>
+                <ol>
+                    <li>Acessar o roteador.</li>
+                    <li>Ir em Configurações de Segurança.</li>
+                    <li>Ir em Serviços NAT.</li>
+                    <li>Selecionar o roteador novamente.</li>
+                    <li>Na porta HTTP, colocar um número de porta disponível (não utilizado por outro equipamento).</li>
+                </ol>
             </div>
         </div>
 
