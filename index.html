@@ -4,55 +4,179 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manual de Atendimento — Suporte FTTH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #1e293b;
             --primary-light: #334155;
-            --accent: #0284c7;
-            --success: #16a34a;
-            --warning: #ea580c;
-            --danger: #dc2626;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #0f172a;
-            --text-muted: #475569;
-            --border: #e2e8f0;
-            --tab-accent: #0284c7;
+            --accent: #38bdf8;
+            --success: #4ade80;
+            --warning: #fb923c;
+            --danger: #f87171;
+            --bg: #0b1120;
+            --card-bg: #131c2e;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #263449;
+            --tab-accent: #38bdf8;
+
+            --surface-2: #1a2540;
+            --surface-hover: #202c47;
+            --tint-accent: rgb(56 189 248 / 0.14);
+            --tint-warning: rgb(251 146 60 / 0.14);
+            --tint-success: rgb(74 222 128 / 0.14);
+            --tint-danger: rgb(248 113 113 / 0.14);
+            --tint-neutral: rgb(148 163 184 / 0.12);
+
+            --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.5), 0 8px 16px -4px rgb(0 0 0 / 0.4);
+            --shadow-lg: 0 14px 28px -8px rgb(0 0 0 / 0.6), 0 4px 8px -2px rgb(0 0 0 / 0.5);
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+
+            --transition-fast: 120ms;
+            --transition-base: 200ms;
+            --transition-slow: 350ms;
+            --ease-out: cubic-bezier(.16,1,.3,1);
+
+            --fs-xs: 12px;
+            --fs-sm: 13px;
+            --fs-base: 14px;
+            --fs-md: 15px;
+            --fs-lg: 17px;
+            --fs-xl: 20px;
+            --fs-2xl: 24px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        html { color-scheme: dark; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
             padding: 20px;
+            transition: background-color var(--transition-base) var(--ease-out), color var(--transition-base) var(--ease-out);
         }
 
-        .container { max-width: 1100px; margin: 0 auto; }
+        .container { max-width: 1300px; margin: 0 auto; }
 
         header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, var(--primary), var(--accent) 45%, var(--primary-light));
+            background-size: 200% 200%;
+            animation: gradientShift 16s ease infinite;
             color: white;
-            padding: 24px 30px;
-            border-radius: 12px;
+            padding: 26px 30px;
+            border-radius: var(--radius-lg);
             margin-bottom: 0;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgb(255 255 255 / 0.08);
+            overflow: hidden;
         }
 
-        header h1 { font-size: 22px; margin-bottom: 4px; }
-        header p { color: #cbd5e1; font-size: 13px; }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+            background-size: 18px 18px;
+            pointer-events: none;
+        }
 
-        /* ── TABS ── */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header .header-text { position: relative; z-index: 1; }
+
+        .header-badge {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: .02em;
+            background: rgb(255 255 255 / 0.14);
+            border: 1px solid rgb(255 255 255 / 0.2);
+            backdrop-filter: blur(4px);
+            margin-bottom: 8px;
+        }
+
+        header h1 { font-size: var(--fs-xl); margin-bottom: 4px; letter-spacing: -0.01em; }
+        header p { color: #cbd5e1; font-size: var(--fs-sm); }
+
+        /* ── LAYOUT / TABS ── */
+        .layout {
+            margin-top: 16px;
+        }
+
+        @media (min-width: 769px) {
+            .layout {
+                display: grid;
+                grid-template-columns: 230px 1fr;
+                gap: 24px;
+                align-items: start;
+            }
+        }
+
         .tabs-wrapper {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-top: none;
-            border-radius: 0 0 12px 12px;
-            margin-bottom: 28px;
-            box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+            border-radius: var(--radius-lg);
+            margin-top: 16px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
             overflow-x: auto;
+            transition: background-color var(--transition-base), border-color var(--transition-base);
+        }
+
+        @media (min-width: 769px) {
+            .tabs-wrapper {
+                position: sticky;
+                top: 20px;
+                margin-top: 0;
+                margin-bottom: 0;
+                overflow-x: hidden;
+            }
+            .tabs { flex-direction: column; min-width: 0; }
+            .tab-btn {
+                border-right: none;
+                border-bottom: none;
+                border-left: 3px solid transparent;
+                justify-content: flex-start;
+                text-align: left;
+                white-space: normal;
+            }
+            .tab-btn:hover { transform: translateX(2px); }
+            .tab-btn.active {
+                border-left-color: var(--tab-color, var(--accent));
+                border-bottom-color: transparent;
+            }
         }
 
         .tabs {
@@ -62,65 +186,90 @@
         }
 
         .tab-btn {
-            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 18px;
             border: none;
             border-bottom: 3px solid transparent;
             border-right: 1px solid var(--border);
             cursor: pointer;
             font-weight: 600;
-            font-size: 13px;
+            font-size: var(--fs-sm);
+            font-family: inherit;
             background: none;
             color: var(--text-muted);
             white-space: nowrap;
-            transition: color 0.15s, border-color 0.15s, background 0.15s;
+            transition: color var(--transition-fast) var(--ease-out), border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
         }
 
+        .tab-icon { display: inline-flex; width: 18px; justify-content: center; flex-shrink: 0; }
+
         .tab-btn:last-child { border-right: none; }
-        .tab-btn:hover { background: var(--bg); color: var(--text); }
+        .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+        .tab-btn:active { transform: scale(.97); }
 
         .tab-btn.active {
-            color: var(--tab-color, #0284c7);
-            border-bottom-color: var(--tab-color, #0284c7);
-            background: var(--bg);
+            color: var(--tab-color, var(--accent));
+            border-bottom-color: var(--tab-color, var(--accent));
+            background: var(--surface-2);
+        }
+
+        @media (max-width: 768px) {
+            .tabs-wrapper {
+                -webkit-mask-image: linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, black 14px, black calc(100% - 14px), transparent 100%);
+            }
+            .tabs { scroll-snap-type: x mandatory; }
+            .tab-btn { scroll-snap-align: start; padding: 10px 14px; font-size: var(--fs-xs); }
         }
 
         /* ── SCENARIOS ── */
         .scenario { display: none; }
-        .scenario.active { display: block; }
+        .scenario.active { display: block; animation: fadeIn var(--transition-slow) var(--ease-out); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         /* accent color applied per scenario via inline style on .scenario */
-        .scenario .step-number { background: var(--tab-accent); }
+        .scenario .step-number {
+            background: var(--tab-accent);
+            box-shadow: 0 0 0 4px var(--surface-2);
+            box-shadow: 0 0 0 5px color-mix(in srgb, var(--tab-accent) 18%, transparent);
+        }
         .scenario .tree-title { border-left-color: var(--tab-accent); }
         .scenario .scenario-header {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
-            padding: 20px 25px;
-            border-radius: 12px;
+            padding: 22px 26px;
+            border-radius: var(--radius-lg);
             margin-bottom: 24px;
             border-left: 5px solid var(--tab-accent);
+            box-shadow: var(--shadow-md);
         }
-        .scenario .scenario-header h2 { font-size: 18px; margin-bottom: 4px; }
-        .scenario .scenario-header p { color: #cbd5e1; font-size: 13px; }
+        .scenario .scenario-header h2 { font-size: var(--fs-xl); margin-bottom: 4px; letter-spacing: -0.01em; }
+        .scenario .scenario-header p { color: #cbd5e1; font-size: var(--fs-sm); }
 
         /* ── FLOWCHART ── */
         .tree-section {
             background: var(--card-bg);
             padding: 28px;
-            border-radius: 12px;
+            border-radius: var(--radius-lg);
             margin-bottom: 24px;
             border: 1px solid var(--border);
-            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+            box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition-base), border-color var(--transition-base);
         }
 
         .tree-title {
-            font-size: 17px;
-            color: var(--primary);
+            font-size: var(--fs-lg);
+            color: var(--text);
             margin-bottom: 18px;
             border-left: 4px solid var(--accent);
             padding-left: 10px;
         }
 
         .flowchart {
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -128,27 +277,35 @@
             margin: 16px 0;
         }
 
+        .flow-connectors { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 0; }
+        .flow-connectors line { stroke: var(--border); stroke-width: 2; }
+
         .flow-node {
-            background: var(--bg);
+            background: var(--surface-2);
             border: 2px solid var(--border);
             padding: 10px 18px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             font-weight: 600;
             text-align: center;
             min-width: 240px;
-            font-size: 14px;
+            font-size: var(--fs-base);
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 1;
         }
 
-        .flow-node small { font-weight: 400; font-size: 12px; display: block; margin-top: 2px; }
-        .flow-node.start { border-color: var(--accent); background: #f0f9ff; color: var(--accent); }
-        .flow-node.decision { border-color: var(--warning); background: #fff7ed; border-radius: 20px; }
-        .flow-node.action { border-color: var(--primary); }
-        .flow-node.end-success { border-color: var(--success); background: #f0fdf4; color: var(--success); }
-        .flow-node.end-danger { border-color: var(--danger); background: #fef2f2; color: var(--danger); }
+        .flow-node small { font-weight: 400; font-size: var(--fs-xs); display: block; margin-top: 2px; color: var(--text-muted); }
+        .flow-node.start { border-color: var(--accent); background: var(--tint-accent); color: var(--accent); }
+        .flow-node.decision { border-color: var(--warning); background: var(--tint-warning); border-radius: 20px; }
+        .flow-node.action { border-color: var(--text-muted); }
+        .flow-node.end-success { border-color: var(--success); background: var(--tint-success); color: var(--success); }
+        .flow-node.end-danger { border-color: var(--danger); background: var(--tint-danger); color: var(--danger); }
 
-        .flow-arrow { font-size: 16px; color: var(--text-muted); user-select: none; }
+        .flow-arrow { font-size: 16px; color: var(--text-muted); user-select: none; position: relative; z-index: 1; }
 
         .flow-branches {
+            position: relative;
             display: flex;
             justify-content: center;
             gap: 36px;
@@ -163,25 +320,34 @@
             position: relative;
         }
 
-        .branch::before {
-            content: '';
-            position: absolute;
-            top: -12px;
-            width: calc(100% + 36px);
-            height: 2px;
-            background: var(--border);
-        }
-        .branch:first-child::before { width: 50%; right: 0; }
-        .branch:last-child::before { width: 50%; left: 0; }
-
         /* ── STEP CARDS ── */
         .step-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: var(--radius-lg);
             padding: 22px;
             margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-base) var(--ease-out), box-shadow var(--transition-base) var(--ease-out), background-color var(--transition-base), border-color var(--transition-base);
+        }
+
+        .step-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .scenario.active .step-card,
+        .scenario.active .tree-section {
+            animation: fadeSlideUp var(--transition-slow) var(--ease-out) both;
+        }
+        .scenario.active .tree-section { animation-delay: 0ms; }
+        .scenario.active .step-card:nth-of-type(1) { animation-delay: 40ms; }
+        .scenario.active .step-card:nth-of-type(2) { animation-delay: 80ms; }
+        .scenario.active .step-card:nth-of-type(3) { animation-delay: 120ms; }
+        .scenario.active .step-card:nth-of-type(4) { animation-delay: 160ms; }
+        .scenario.active .step-card:nth-of-type(5) { animation-delay: 200ms; }
+        .scenario.active .step-card:nth-of-type(n+6) { animation-delay: 220ms; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .step-card.danger-border { border-left: 4px solid var(--danger); }
@@ -205,13 +371,13 @@
             justify-content: center;
             border-radius: 50%;
             font-weight: bold;
-            font-size: 13px;
+            font-size: var(--fs-sm);
             flex-shrink: 0;
         }
 
         .step-number.danger { background: var(--danger); }
 
-        .step-title { font-size: 17px; color: var(--primary); }
+        .step-title { font-size: var(--fs-lg); color: var(--text); }
 
         ul, ol { padding-left: 20px; margin-bottom: 12px; }
         li { margin-bottom: 7px; }
@@ -219,44 +385,59 @@
 
         /* ── ALERT BOXES ── */
         .box {
-            padding: 13px;
-            border-radius: 8px;
+            position: relative;
+            padding: 12px 14px 12px 40px;
+            border-radius: var(--radius-sm);
             margin: 12px 0;
-            font-size: 14px;
+            font-size: var(--fs-base);
+        }
+        .box::before {
+            position: absolute;
+            left: 13px;
+            top: 11px;
+            font-size: 15px;
+            line-height: 1;
         }
 
-        .box-client { background: #f0f9ff; border-left: 4px solid var(--accent); color: #0369a1; }
-        .box-internal { background: #fff7ed; border-left: 4px solid var(--warning); color: #c2410c; font-weight: 500; }
-        .box-system { background: #f1f5f9; border-left: 4px solid var(--primary-light); color: var(--primary); }
-        .box-success { background: #f0fdf4; border-left: 4px solid var(--success); color: #15803d; }
-        .box-danger { background: #fef2f2; border-left: 4px solid var(--danger); color: #b91c1c; }
+        .box-client { background: var(--tint-accent); border-left: 4px solid var(--accent); color: var(--accent); }
+        .box-client::before { content: '💬'; }
+        .box-internal { background: var(--tint-warning); border-left: 4px solid var(--warning); color: var(--warning); font-weight: 500; }
+        .box-internal::before { content: '⚠️'; }
+        .box-system { background: var(--tint-neutral); border-left: 4px solid var(--primary-light); color: var(--text); }
+        .box-system::before { content: '🖥️'; }
+        .box-success { background: var(--tint-success); border-left: 4px solid var(--success); color: var(--success); }
+        .box-success::before { content: '✅'; }
+        .box-danger { background: var(--tint-danger); border-left: 4px solid var(--danger); color: var(--danger); }
+        .box-danger::before { content: '🚫'; }
 
         /* ── TABLES ── */
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: var(--fs-base); }
         th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
-        th { background: var(--bg); color: var(--primary); font-weight: 600; }
+        th { background: var(--surface-2); color: var(--text); font-weight: 600; }
+        tbody tr { transition: background-color var(--transition-fast); }
+        tbody tr:nth-child(even) { background: var(--surface-2); }
+        tbody tr:hover { background: var(--surface-hover); }
 
         .badge {
             display: inline-block;
             padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
+            border-radius: var(--radius-sm);
+            font-size: var(--fs-xs);
             font-weight: bold;
             text-transform: uppercase;
+            border: 1px solid var(--border);
         }
 
-        .badge-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fca5a5; }
-        .badge-warning { background: #fff7ed; color: var(--warning); border: 1px solid #fed7aa; }
-        .badge-success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
-        .badge-info { background: #f0f9ff; color: var(--accent); border: 1px solid #bae6fd; }
+        .badge-danger { background: var(--tint-danger); color: var(--danger); }
+        .badge-warning { background: var(--tint-warning); color: var(--warning); }
+        .badge-success { background: var(--tint-success); color: var(--success); }
+        .badge-info { background: var(--tint-accent); color: var(--accent); }
 
-        h3.sub { font-size: 14px; margin: 16px 0 8px; color: var(--primary); }
+        h3.sub { font-size: var(--fs-base); margin: 16px 0 8px; color: var(--text); }
 
         @media (max-width: 768px) {
             .flow-branches { flex-direction: column; gap: 16px; }
-            .branch::before { display: none; }
             .flow-node { min-width: 100%; }
-            .tab-btn { padding: 10px 14px; font-size: 12px; }
         }
     </style>
 </head>
@@ -264,23 +445,29 @@
 <div class="container">
 
     <header>
-        <h1>Manual de Atendimento — Suporte FTTH</h1>
-        <p>Guia operacional para técnicos de suporte em telecomunicações via fibra óptica.</p>
+        <div class="header-text">
+            <span class="header-badge">Suporte FTTH · Uso Interno</span>
+            <h1>Manual de Atendimento — Suporte FTTH</h1>
+            <p>Guia operacional para técnicos de suporte em telecomunicações via fibra óptica.</p>
+        </div>
     </header>
 
+    <div class="layout">
     <div class="tabs-wrapper">
         <div class="tabs">
-            <button class="tab-btn active" style="--tab-color:#0284c7" data-tab="desconectado" onclick="showTab('desconectado')">📡 Cliente Desconectado</button>
-            <button class="tab-btn" style="--tab-color:#d97706" data-tab="lentidao" onclick="showTab('lentidao')">🐢 Sinal Fraco / Lentidão</button>
-            <button class="tab-btn" style="--tab-color:#16a34a" data-tab="assistencia" onclick="showTab('assistencia')">🔧 Assistência Técnica</button>
-            <button class="tab-btn" style="--tab-color:#e11d48" data-tab="cancelamento" onclick="showTab('cancelamento')">❌ Cancelamento</button>
-            <button class="tab-btn" style="--tab-color:#7c3aed" data-tab="migracao" onclick="showTab('migracao')">⬆️ Migração de Plano</button>
-            <button class="tab-btn" style="--tab-color:#0891b2" data-tab="mudanca" onclick="showTab('mudanca')">🏠 Mudança de Endereço</button>
-            <button class="tab-btn" style="--tab-color:#4f46e5" data-tab="camera" onclick="showTab('camera')">📷 Instalação de Câmera</button>
-            <button class="tab-btn" style="--tab-color:#ca8a04" data-tab="custos" onclick="showTab('custos')">💰 Custos e Taxas</button>
-            <button class="tab-btn" style="--tab-color:#0d9488" data-tab="sistema" onclick="showTab('sistema')">🖥️ Procedimentos de Sistema</button>
+            <button class="tab-btn active" style="--tab-color:#0284c7" data-tab="desconectado" onclick="showTab('desconectado')"><span class="tab-icon">📡</span> Cliente Desconectado</button>
+            <button class="tab-btn" style="--tab-color:#d97706" data-tab="lentidao" onclick="showTab('lentidao')"><span class="tab-icon">🐢</span> Sinal Fraco / Lentidão</button>
+            <button class="tab-btn" style="--tab-color:#16a34a" data-tab="assistencia" onclick="showTab('assistencia')"><span class="tab-icon">🔧</span> Assistência Técnica</button>
+            <button class="tab-btn" style="--tab-color:#e11d48" data-tab="cancelamento" onclick="showTab('cancelamento')"><span class="tab-icon">❌</span> Cancelamento</button>
+            <button class="tab-btn" style="--tab-color:#7c3aed" data-tab="migracao" onclick="showTab('migracao')"><span class="tab-icon">⬆️</span> Migração de Plano</button>
+            <button class="tab-btn" style="--tab-color:#0891b2" data-tab="mudanca" onclick="showTab('mudanca')"><span class="tab-icon">🏠</span> Mudança de Endereço</button>
+            <button class="tab-btn" style="--tab-color:#4f46e5" data-tab="camera" onclick="showTab('camera')"><span class="tab-icon">📷</span> Instalação de Câmera</button>
+            <button class="tab-btn" style="--tab-color:#ca8a04" data-tab="custos" onclick="showTab('custos')"><span class="tab-icon">💰</span> Custos e Taxas</button>
+            <button class="tab-btn" style="--tab-color:#0d9488" data-tab="sistema" onclick="showTab('sistema')"><span class="tab-icon">🖥️</span> Procedimentos de Sistema</button>
         </div>
     </div>
+
+    <div class="content">
 
     <!-- ══════════════════════════════════════════════════════
          CENÁRIO 1 — CLIENTE DESCONECTADO
@@ -550,10 +737,14 @@
                 <strong>Perguntas iniciais:</strong>
                 <ul>
                     <li>A internet está lenta ou caindo? (São problemas diferentes)</li>
+                    <li><strong>Onde</strong> está ocorrendo a lentidão — nos telefones, na televisão, no computador ou no IPTV?</li>
                     <li>Acontece em todos os dispositivos ou somente em um?</li>
                     <li>Acontece em todos os cômodos ou só em um lugar da casa?</li>
                     <li>Está acontecendo agora ou é intermitente (horários específicos)?</li>
                 </ul>
+            </div>
+            <div class="box box-internal">
+                Se o problema estiver <strong>somente na TV/IPTV</strong>, confirme antes de tudo se a televisão está conectada via <strong>cabo</strong> ou <strong>Wi-Fi</strong> — isso muda o caminho do diagnóstico.
             </div>
         </div>
 
@@ -565,10 +756,7 @@
             <div class="box box-system">
                 <strong>Checklist no sistema:</strong>
                 <ul>
-                    <li>ONU online? Há histórico de reconexões frequentes?</li>
                     <li>Potência óptica está normal? (Ver tabela dBm)</li>
-                    <li>Há alarmes ativos na OLT para esse cliente ou porta PON?</li>
-                    <li>Consumo de banda anormalmente alto?</li>
                     <li>Outros clientes da mesma CTO com reclamações similares?</li>
                 </ul>
             </div>
@@ -664,6 +852,9 @@
             <div class="box box-internal">
                 Se o cliente tiver muitos dispositivos e o roteador for básico (fornecido pela operadora), pode ser limitação de hardware. Avaliar upgrade de plano com roteador superior ou sugerir acesso mesh.
             </div>
+            <div class="box box-internal">
+                Confira se a quantidade informada pelo cliente bate com o que está de fato conectado no roteador. Se houver mais dispositivos conectados do que o esperado, recomende a troca da senha do Wi-Fi.
+            </div>
         </div>
 
         <div class="step-card">
@@ -745,9 +936,46 @@
             </table>
         </div>
 
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">10</div>
+                <h2 class="step-title">Compatibilidade de Equipamento e Ajustes Técnicos</h2>
+            </div>
+            <p>Verifique se o roteador do cliente é adequado para o plano contratado:</p>
+            <table>
+                <thead><tr><th>Faixa do Plano</th><th>Roteador Recomendado</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>500 Mega ou superior</td>
+                        <td>Preferencialmente Huawei AX2, AX2S ou AX3S</td>
+                    </tr>
+                    <tr>
+                        <td>Entre 300 Mega e 400 Mega</td>
+                        <td>Mercusys 1200 ou 1900, TP-Link 1200</td>
+                    </tr>
+                    <tr>
+                        <td>Abaixo de 100 Mega, ou como roteador secundário</td>
+                        <td>TP-Link 300, 450 Mbps ou 750 Mbps</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="box box-system">
+                <strong>Outras verificações técnicas:</strong>
+                <ul>
+                    <li>Revisar o canal do roteador.</li>
+                    <li>Em roteadores Huawei, conferir se a porta está reconhecendo a conexão em Giga.</li>
+                    <li>Revisar a luz da fibra (LOS) na ONU.</li>
+                    <li>Se necessário, trocar o bloco de IP do cliente no sistema MK/ERP.</li>
+                </ul>
+            </div>
+            <div class="box box-internal">
+                Após aplicar essas atualizações (canal, bloco de IP), peça para o cliente <strong>desligar os aparelhos da tomada por 5 minutos</strong>. Deixe claro que é apenas para retirar da energia elétrica — sem mexer nos cabos.
+            </div>
+        </div>
+
         <div class="step-card danger-border">
             <div class="step-header">
-                <div class="step-number danger">10</div>
+                <div class="step-number danger">11</div>
                 <h2 class="step-title">Quando Abrir Ordem de Serviço</h2>
             </div>
             <ul>
@@ -784,7 +1012,7 @@
                     </div>
                     <div class="branch">
                         <div class="flow-arrow">▼ Lentidão / Instab.</div>
-                        <div class="flow-node" style="border-color:var(--warning);background:#fff7ed">Prioridade NORMAL<br><small>Próxima janela disponível</small></div>
+                        <div class="flow-node" style="border-color:var(--warning);background:var(--tint-warning)">Prioridade NORMAL<br><small>Próxima janela disponível</small></div>
                     </div>
                     <div class="branch">
                         <div class="flow-arrow">▼ Instalação</div>
@@ -1109,16 +1337,16 @@
                 <div class="flow-arrow">▼</div>
                 <div class="flow-node action">Identificar plano atual e necessidade</div>
                 <div class="flow-arrow">▼</div>
-                <div class="flow-node decision">Há fidelidade vigente?</div>
+                <div class="flow-node decision">Downgrade ou Upgrade?</div>
                 <div class="flow-branches">
                     <div class="branch">
-                        <div class="flow-arrow">▼ Sim (downgrade)</div>
-                        <div class="flow-node" style="border-color:var(--warning);background:#fff7ed">Informar sobre multa e condições</div>
+                        <div class="flow-arrow">▼ Downgrade</div>
+                        <div class="flow-node action">Sem multa — alteração não gera fidelidade nova</div>
                         <div class="flow-arrow">▼</div>
                         <div class="flow-node action">Registrar migração com ciência do cliente</div>
                     </div>
                     <div class="branch">
-                        <div class="flow-arrow">▼ Não / Upgrade</div>
+                        <div class="flow-arrow">▼ Upgrade</div>
                         <div class="flow-node action">Apresentar planos disponíveis</div>
                         <div class="flow-arrow">▼</div>
                         <div class="flow-node end-success">Confirmar e registrar migração</div>
@@ -1151,11 +1379,17 @@
             <div class="box box-client">
                 <strong>Perguntas para direcionar a oferta:</strong>
                 <ul>
-                    <li>Por que deseja mudar de plano? (Velocidade insuficiente? Preço? Mais dispositivos?)</li>
+                    <li>Por que deseja mudar de plano? (Velocidade insuficiente? Preço? Mais dispositivos? Vai dividir com outro cliente?)</li>
                     <li>Quantas pessoas usam a internet simultaneamente?</li>
                     <li>Usa streaming, jogos online, home office?</li>
                     <li>Pretende adicionar câmeras ou outros serviços?</li>
                 </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Se o motivo for dividir o plano</strong> com outro cliente/residência: explique que aumentar o plano <strong>não estende o alcance do Wi-Fi</strong> — nesses casos, provavelmente será necessário um roteador secundário (ver valores na aba <strong>Custos e Taxas</strong>).
+            </div>
+            <div class="box box-internal">
+                <strong>Se o motivo for aumento de equipamentos</strong>: confirme se o cliente também gostaria de agendar uma visita técnica. Sempre confira se o roteador atual é compatível com o novo plano — em caso de dúvida, perguntar.
             </div>
         </div>
 
@@ -1182,21 +1416,24 @@
                 <tbody>
                     <tr>
                         <td>Upgrade (plano mais caro)</td>
-                        <td>Geralmente sem restrições</td>
+                        <td>Sem restrições</td>
                         <td>Registrar diretamente</td>
                     </tr>
                     <tr>
                         <td>Downgrade (plano mais barato)</td>
-                        <td>Pode haver multa se em fidelidade</td>
-                        <td>Informar o cliente sobre as condições antes de prosseguir</td>
+                        <td>Sem multa</td>
+                        <td>Registrar normalmente, sem cobrar multa por downgrade</td>
                     </tr>
                     <tr>
-                        <td>Sem fidelidade</td>
-                        <td>Livre para migrar</td>
-                        <td>Registrar normalmente</td>
+                        <td>Fidelidade vigente (qualquer sentido)</td>
+                        <td>Não vencida</td>
+                        <td>A fidelidade existente <strong>continua valendo como está</strong> — não é cancelada nem renovada</td>
                     </tr>
                 </tbody>
             </table>
+            <div class="box box-internal">
+                <strong>Importante:</strong> a alteração de plano, por si só, <strong>não gera fidelidade nova</strong>. Não informar ao cliente sobre multa por downgrade — essa cobrança não se aplica.
+            </div>
         </div>
 
         <div class="step-card">
@@ -1280,15 +1517,26 @@
                     </div>
                     <div class="branch">
                         <div class="flow-arrow">▼ Sim</div>
-                        <div class="flow-node action">Agendar instalação no novo endereço</div>
-                        <div class="flow-arrow">▼</div>
-                        <div class="flow-node action">Agendar retirada no endereço antigo</div>
+                        <div class="flow-node action">Agendar única visita no novo endereço<br><small>Cliente leva os aparelhos consigo</small></div>
                         <div class="flow-arrow">▼</div>
                         <div class="flow-node end-success">Registrar mudança e confirmar datas</div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <div class="step-card danger-border">
+            <div class="step-header">
+                <div class="step-number danger">!</div>
+                <h2 class="step-title">Regra Crítica: Nunca Aceitar Cancelamento Sem Tentar Reverter</h2>
+            </div>
+            <div class="box box-danger">
+                Se o cliente quiser cancelar por causa do <strong>custo</strong> da troca de endereço, tente converter antes de aceitar: explique que só cobramos os materiais usados e que o custo da empresa para realizar uma troca de endereço é maior do que o valor cobrado do cliente.
+            </div>
+            <div class="box box-internal">
+                Se ainda assim o cliente insistir em cancelar, informe que você vai <strong>falar com o supervisor</strong> para tentar uma isenção do valor antes de prosseguir com o cancelamento.
+            </div>
+        </div>
 
         <div class="step-card">
             <div class="step-header">
@@ -1322,7 +1570,7 @@
                 </ul>
             </div>
             <div class="box box-internal">
-                Em geral, mudança de endereço com nova instalação implica renovação de contrato de fidelidade. Verifique a política da empresa e informe o cliente com clareza.
+                <strong>Via de regra, não há renovação de fidelidade</strong> na troca de endereço. Só ocorre renovação se for concedida <strong>cortesia</strong> na troca — e cortesia só pode ser dada mediante <strong>autorização do supervisor</strong>.
             </div>
         </div>
 
@@ -1345,26 +1593,21 @@
         <div class="step-card">
             <div class="step-header">
                 <div class="step-number">4</div>
-                <h2 class="step-title">Agendar Visitas Técnicas</h2>
+                <h2 class="step-title">Agendar Visita Técnica</h2>
             </div>
-            <p>Geralmente são necessárias duas visitas técnicas:</p>
+            <p><strong>Não é necessário agendar duas visitas.</strong> O cliente é instruído a levar os próprios aparelhos para o endereço novo, então basta uma única O.S. de instalação:</p>
             <table>
                 <thead><tr><th>Visita</th><th>Local</th><th>Objetivo</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td><span class="badge badge-danger">O.S. 1</span></td>
-                        <td>Endereço antigo</td>
-                        <td>Retirada dos equipamentos em comodato (ONU, roteador)</td>
-                    </tr>
-                    <tr>
-                        <td><span class="badge badge-success">O.S. 2</span></td>
+                        <td><span class="badge badge-success">O.S. única</span></td>
                         <td>Endereço novo</td>
-                        <td>Instalação da fibra e configuração dos equipamentos</td>
+                        <td>Instalação da fibra e configuração dos equipamentos que o cliente trouxe</td>
                     </tr>
                 </tbody>
             </table>
-            <div class="box box-internal">
-                Se o cliente já tem os equipamentos e leva consigo, verificar se é necessária apenas a visita de instalação da fibra no novo endereço.
+            <div class="box box-client">
+                <strong>Instrução a passar ao cliente:</strong> "Os aparelhos da internet você deve levar todos juntos para o endereço novo. O aparelho menor da fibra e o roteador das anteninhas, junto com a fonte de alimentação."
             </div>
         </div>
 
@@ -1378,9 +1621,12 @@
                 <ul>
                     <li>Novo endereço cadastrado</li>
                     <li>Data prevista da mudança</li>
-                    <li>O.S. de retirada e instalação abertas e vinculadas</li>
+                    <li>O.S. de instalação aberta e vinculada</li>
                     <li>Observação sobre câmeras em comodato (se houver)</li>
                 </ul>
+            </div>
+            <div class="box box-internal">
+                <strong>Na descrição do chamado, sempre incluir:</strong> o endereço novo, o custo da troca de endereço e a data em que foi agendado. Se for dada <strong>cortesia</strong>, descrever também isso, deixando claro que foi autorizada pelo gestor.
             </div>
         </div>
 
@@ -1409,12 +1655,16 @@
                 <h2 class="step-title">Templates e Confirmação Final</h2>
             </div>
             <div class="box box-client">
-                <strong>Enviar ao cliente:</strong>
-                <ul>
-                    <li>Template com o resumo do endereço antigo + endereço novo.</li>
-                    <li>Template com o preço/condições da troca de endereço (ver aba <strong>Custos e Taxas</strong>).</li>
-                    <li>Frisar para o cliente <strong>levar sempre os aparelhos</strong> (ONU e roteador) no dia da mudança.</li>
-                </ul>
+                <strong>Mensagem 1 — Perguntar data e endereço:</strong><br>
+                "Ótimo, e quando pretende se mudar? E qual seria o endereço novo completo?"
+            </div>
+            <div class="box box-client">
+                <strong>Mensagem 2 — Instrução dos aparelhos:</strong><br>
+                "Os aparelhos da internet você deve levar todos juntos para o endereço novo. O aparelho menor da fibra e o roteador das anteninhas. Junto com a fonte de alimentação."
+            </div>
+            <div class="box box-client">
+                <strong>Mensagem 3 — Preço:</strong><br>
+                "A troca de endereço tem um custo de R$100,00 e podemos lançar em 4x R$25,00. Não precisa pagar nada na hora e podemos incluir junto na mensalidade."
             </div>
             <div class="box box-internal">
                 <strong>Obrigatório:</strong> ligar para o cliente <strong>1 dia antes</strong> da data marcada para confirmar se está tudo certo para a visita.
@@ -1438,7 +1688,17 @@
             <div class="flowchart">
                 <div class="flow-node start">Cliente solicita instalação de câmera</div>
                 <div class="flow-arrow">▼</div>
-                <div class="flow-node action">Confirmar local e tomada disponível</div>
+                <div class="flow-node decision">Plano ≥ 700 Mega?</div>
+                <div class="flow-branches">
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Não</div>
+                        <div class="flow-node end-danger">Câmera indisponível<br><small>Oferecer upgrade de plano</small></div>
+                    </div>
+                    <div class="branch">
+                        <div class="flow-arrow">▼ Sim (R$129,90)</div>
+                        <div class="flow-node action">Confirmar local e tomada disponível</div>
+                    </div>
+                </div>
                 <div class="flow-arrow">▼</div>
                 <div class="flow-node action">Informar comodato e fidelidade</div>
                 <div class="flow-arrow">▼</div>
@@ -1446,7 +1706,7 @@
                 <div class="flow-branches">
                     <div class="branch">
                         <div class="flow-arrow">▼ Sim</div>
-                        <div class="flow-node action">Orientar Sandisk Extreme<br><small>Cliente deve providenciar antes da visita</small></div>
+                        <div class="flow-node action">Vender (~R$120) ou orientar Sandisk Extreme<br><small>Cliente pode providenciar antes da visita</small></div>
                     </div>
                     <div class="branch">
                         <div class="flow-arrow">▼ Não</div>
@@ -1461,6 +1721,19 @@
         <div class="step-card">
             <div class="step-header">
                 <div class="step-number">1</div>
+                <h2 class="step-title">Confirmar Elegibilidade do Plano</h2>
+            </div>
+            <div class="box box-system">
+                <strong>Regra de elegibilidade:</strong> a instalação de câmera só está disponível para clientes com plano de <strong>700 Mega ou superior</strong>, pelo valor de <strong>R$129,90</strong>.
+            </div>
+            <div class="box box-internal">
+                Se o cliente tiver plano inferior a 700 Mega, é necessário fazer o upgrade de plano antes de prosseguir com a instalação da câmera (ver aba <strong>Migração de Plano</strong>).
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
                 <h2 class="step-title">Confirmar Local e Tomada</h2>
             </div>
             <p>O primeiro passo é garantir a viabilidade da instalação no local desejado:</p>
@@ -1479,7 +1752,7 @@
 
         <div class="step-card">
             <div class="step-header">
-                <div class="step-number">2</div>
+                <div class="step-number">3</div>
                 <h2 class="step-title">Informar Sobre Comodato e Fidelidade</h2>
             </div>
             <div class="box box-client">
@@ -1494,7 +1767,7 @@
 
         <div class="step-card">
             <div class="step-header">
-                <div class="step-number">3</div>
+                <div class="step-number">4</div>
                 <h2 class="step-title">Exigir Presença do Titular</h2>
             </div>
             <div class="box box-danger">
@@ -1508,29 +1781,29 @@
 
         <div class="step-card">
             <div class="step-header">
-                <div class="step-number">4</div>
+                <div class="step-number">5</div>
                 <h2 class="step-title">Orientar Sobre Micro SD (Gravação)</h2>
             </div>
             <div class="box box-internal">
-                <strong>Alerta interno:</strong> Não fornecemos micro SD. A câmera funciona para monitoramento ao vivo sem o cartão, mas não grava sem ele.
+                <strong>Atualização:</strong> agora vendemos o micro SD separadamente (atualmente ~R$120,00 — <strong>confirme o valor atual</strong> antes de informar ao cliente). A câmera funciona para monitoramento ao vivo sem o cartão, mas não grava sem ele.
             </div>
             <div class="box box-client">
                 <strong>O que informar ao cliente:</strong>
                 <ul>
-                    <li>Não fornecemos cartão micro SD para gravação de imagens.</li>
-                    <li>Caso deseje manter a gravação da câmera, será necessário adquirir o micro SD <strong>antes</strong> da instalação e configuração.</li>
+                    <li>Caso deseje manter a gravação da câmera, será necessário o micro SD <strong>antes</strong> da instalação e configuração.</li>
+                    <li>Temos o cartão para vender separado (confirmar valor atual). Se preferir, o cliente também pode comprar por conta própria, desde que seja da marca/modelo certo.</li>
                     <li>O modelo correto é o <strong>Sandisk Extreme</strong>. Outros modelos podem apresentar falhas nas gravações — não conseguiremos garantir suporte para cartões de outra marca.</li>
                     <li>Podemos enviar fotos do cartão correto para o cliente ter uma referência na hora da compra.</li>
                 </ul>
             </div>
             <div class="box box-system">
-                <strong>Referência do produto:</strong> Sandisk Extreme — disponível em lojas de eletrônicos e marketplaces. Verifique a capacidade conforme a quantidade de câmeras.
+                <strong>Referência do produto:</strong> Sandisk Extreme — disponível para compra conosco ou em lojas de eletrônicos/marketplaces. Verifique a capacidade conforme a quantidade de câmeras.
             </div>
         </div>
 
         <div class="step-card">
             <div class="step-header">
-                <div class="step-number">5</div>
+                <div class="step-number">6</div>
                 <h2 class="step-title">Definir Configuração do Micro SD</h2>
             </div>
             <div class="box box-client">
@@ -1544,7 +1817,7 @@
 
         <div class="step-card">
             <div class="step-header">
-                <div class="step-number">6</div>
+                <div class="step-number">7</div>
                 <h2 class="step-title">Agendar a Visita de Instalação</h2>
             </div>
             <div class="box box-client">
@@ -1569,7 +1842,7 @@
 
         <div class="step-card">
             <div class="step-header">
-                <div class="step-number">7</div>
+                <div class="step-number">8</div>
                 <h2 class="step-title">Informações Técnicas da Câmera</h2>
             </div>
             <div class="box box-system">
@@ -1585,6 +1858,25 @@
             <div class="box box-client">
                 <strong>Enviar ao cliente se solicitado:</strong><br>
                 Link da câmera para verificar mais informações: <em>Intelbras IM7 Full Color — disponível no site oficial da Intelbras.</em>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">9</div>
+                <h2 class="step-title">Mensagem Padrão para o Cliente</h2>
+            </div>
+            <p>Modelo pronto para copiar e enviar com as informações úteis sobre a instalação:</p>
+            <div class="box box-client">
+                "Informações úteis para a instalação da câmera<br><br>
+                Para a instalação da câmera, é essencial que haja uma tomada disponível no local onde ela estiver incluída.<br><br>
+                Ao optar pela instalação da câmera com o aumento do plano, haverá uma renovação do contrato de fidelidade, referente às câmeras que ficam em comodato na residência do cliente.<br><br>
+                É fundamental que o titular do contrato esteja presente no momento da instalação das câmeras, para que possamos realizar o atendimento e formalizar os termos do contrato da câmera.<br><br>
+                Importante: caso você deseje manter a gravação da câmera, será necessário o cartão micro SD antes da instalação e configuração — temos o cartão para vender separado, ou você pode providenciar por conta própria.<br><br>
+                Você prefere que a configuração seja realizada durante a instalação, ficando sob a responsabilidade de vocês? Lembre-se de que, se precisarmos retornar em outro horário para configurar o micro SD, será cobrada uma taxa de visita.<br><br>
+                Indicamos o cartão Extreme da Sandisk — caso seja outro modelo, pode apresentar falhas nas gravações da câmera, e infelizmente não teríamos como ajudar, por isso o micro SD certo a se usar seria o Extreme da Sandisk.<br><br>
+                (Temos fotos do micro SD certo se quiser, podemos mandar para ter uma base.)<br><br>
+                Link da câmera para verificar mais informações sobre ela: <em>intelbras.com — Câmera Externa Inteligente Wi-Fi Full Color 360° IM7 Full Color</em>"
             </div>
         </div>
 
@@ -1796,6 +2088,9 @@
 
     </div>
 
+    </div>
+    </div>
+
 </div>
 
 <script>
@@ -1809,7 +2104,79 @@
         document.getElementById(id).classList.add('active');
         document.querySelector('[data-tab="' + id + '"]').classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        drawConnectors();
     }
+
+    // Draws SVG connector lines for flowchart branches so 2, 3 and 4-branch
+    // decision trees all line up correctly (a fixed-width CSS bar only worked for 2).
+    function drawConnectors() {
+        document.querySelectorAll('.scenario.active .flowchart').forEach(function (flowchart) {
+            flowchart.querySelectorAll('.flow-connectors').forEach(function (svg) { svg.remove(); });
+
+            flowchart.querySelectorAll('.flow-branches').forEach(function (branchesEl) {
+                if (window.matchMedia('(max-width: 768px)').matches) return;
+
+                var branches = Array.prototype.slice.call(branchesEl.children).filter(function (el) {
+                    return el.classList.contains('branch');
+                });
+                if (branches.length < 2) return;
+
+                var parentRect = branchesEl.getBoundingClientRect();
+                var flowRect = flowchart.getBoundingClientRect();
+                var offsetTop = parentRect.top - flowRect.top;
+
+                var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'flow-connectors');
+                svg.style.position = 'absolute';
+                svg.style.left = '0';
+                svg.style.top = (offsetTop - 13) + 'px';
+                svg.style.width = flowRect.width + 'px';
+                svg.style.height = '14px';
+                svg.setAttribute('width', flowRect.width);
+                svg.setAttribute('height', 14);
+
+                var centers = branches.map(function (branch) {
+                    var r = branch.getBoundingClientRect();
+                    return (r.left - flowRect.left) + r.width / 2;
+                });
+
+                var trunkX = centers.reduce(function (a, b) { return a + b; }, 0) / centers.length;
+
+                var hLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                hLine.setAttribute('x1', Math.min.apply(null, centers));
+                hLine.setAttribute('x2', Math.max.apply(null, centers));
+                hLine.setAttribute('y1', 0);
+                hLine.setAttribute('y2', 0);
+                svg.appendChild(hLine);
+
+                var trunk = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                trunk.setAttribute('x1', trunkX);
+                trunk.setAttribute('x2', trunkX);
+                trunk.setAttribute('y1', -8);
+                trunk.setAttribute('y2', 0);
+                svg.appendChild(trunk);
+
+                centers.forEach(function (cx) {
+                    var drop = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    drop.setAttribute('x1', cx);
+                    drop.setAttribute('x2', cx);
+                    drop.setAttribute('y1', 0);
+                    drop.setAttribute('y2', 14);
+                    svg.appendChild(drop);
+                });
+
+                flowchart.style.position = 'relative';
+                flowchart.appendChild(svg);
+            });
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', drawConnectors);
+    var connectorResizeTimer;
+    window.addEventListener('resize', function () {
+        clearTimeout(connectorResizeTimer);
+        connectorResizeTimer = setTimeout(drawConnectors, 150);
+    });
 </script>
 
 </body>
